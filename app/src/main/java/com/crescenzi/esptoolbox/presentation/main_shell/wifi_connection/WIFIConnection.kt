@@ -18,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.presentation.cross_promo.CrossPromoEntryButton
 import com.crescenzi.esptoolbox.presentation.main_shell.wifi_connection.util.DataSection
 import com.crescenzi.esptoolbox.presentation.widget.AppButton
 import com.crescenzi.esptoolbox.presentation.widget.AppScaffold
@@ -52,6 +53,7 @@ fun WIFIConnectionScreen(
 
         AppScaffold(
             title = stringResource(R.string.wifi_title),
+            trailing = { CrossPromoEntryButton() },
             reserveTopBarSpace = true,
             scrollable = false,
             bottomBar = {

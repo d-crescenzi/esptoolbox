@@ -8,6 +8,7 @@
     <string name="updater_label">Flash</string>
     <string name="btn_copy">Copia</string>
     <string name="btn_close">Chiudi</string>
+    <string name="btn_about">Info</string>
     <string name="btn_clear">Pulisci</string>
     <string name="wifi_label">Wi-Fi</string>
 
@@ -55,9 +56,6 @@
 
     <string name="promo_greeting">Ciao, sono Daniele</string>
     <string name="promo_intro">Sono lo sviluppatore di EspToolbox. Ho creato anche Remocat.</string>
-    <string name="promo_remocat_tagline">Chi prova a sbloccare il tuo telefono?</string>
-    <string name="promo_remocat_desc">Se un volto che non è il tuo prova a sbloccarlo, Remocat scatta una foto in silenzio.</string>
-    <string name="promo_face_recognized">Volto riconosciuto</string>
     <string name="promo_cta">Prova Remocat su Play Store</string>
     <string name="promo_instagram">Seguimi su Instagram</string>
     <string name="promo_photo_cd">Foto di Daniele</string>

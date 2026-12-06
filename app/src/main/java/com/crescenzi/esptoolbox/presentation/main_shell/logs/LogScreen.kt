@@ -26,6 +26,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.presentation.cross_promo.CrossPromoEntryButton
 import com.crescenzi.esp32.usb.model.LogLevel
 import com.crescenzi.esptoolbox.presentation.main_shell.logs.util.LogScreenTopBarWidget
 import com.crescenzi.esptoolbox.presentation.widget.AppScaffold
@@ -69,6 +70,7 @@ fun LogScreen(
 
     AppScaffold(
         title = stringResource(R.string.log_title),
+        trailing = { CrossPromoEntryButton() },
         reserveTopBarSpace = true,
         scrollable = false
     ) {

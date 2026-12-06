@@ -8,6 +8,7 @@
     <string name="updater_label">Flash</string>
     <string name="btn_copy">कॉपी करें</string>
     <string name="btn_close">बंद करें</string>
+    <string name="btn_about">जानकारी</string>
     <string name="btn_clear">साफ़ करें</string>
     <string name="wifi_label">Wi-Fi</string>
 
@@ -55,9 +56,6 @@
 
     <string name="promo_greeting">नमस्ते, मैं Daniele हूँ</string>
     <string name="promo_intro">मैंने EspToolbox बनाया है। Remocat भी मैंने ही बनाया है।</string>
-    <string name="promo_remocat_tagline">आपका फ़ोन अनलॉक करने की कोशिश कौन कर रहा है?</string>
-    <string name="promo_remocat_desc">अगर आपके अलावा कोई और चेहरा फ़ोन अनलॉक करने की कोशिश करे, तो Remocat चुपचाप उसकी फ़ोटो ले लेता है।</string>
-    <string name="promo_face_recognized">चेहरा पहचाना गया</string>
     <string name="promo_cta">Play Store पर Remocat आज़माएँ</string>
     <string name="promo_instagram">Instagram पर मुझे फ़ॉलो करें</string>
     <string name="promo_photo_cd">Daniele की फ़ोटो</string>

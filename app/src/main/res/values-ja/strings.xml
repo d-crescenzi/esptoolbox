@@ -8,6 +8,7 @@
     <string name="updater_label">Flash</string>
     <string name="btn_copy">コピー</string>
     <string name="btn_close">閉じる</string>
+    <string name="btn_about">情報</string>
     <string name="btn_clear">クリア</string>
     <string name="wifi_label">Wi-Fi</string>
 
@@ -55,9 +56,6 @@
 
     <string name="promo_greeting">こんにちは、Danieleです</string>
     <string name="promo_intro">EspToolboxの開発者です。Remocatというアプリも作りました。</string>
-    <string name="promo_remocat_tagline">スマホのロック、誰かが解除しようとしていませんか？</string>
-    <string name="promo_remocat_desc">あなた以外の顔がロック解除を試みると、Remocatがこっそり写真を撮ります。</string>
-    <string name="promo_face_recognized">顔を認識しました</string>
     <string name="promo_cta">Play StoreでRemocatを試す</string>
     <string name="promo_instagram">Instagramでフォローしてね</string>
     <string name="promo_photo_cd">Danieleの写真</string>

@@ -164,8 +164,10 @@ fun PromoStarField(clock: State<Float>, modifier: Modifier = Modifier) {
 fun StickerText(
     text: String,
     modifier: Modifier = Modifier,
+    visibleChars: Int = Int.MAX_VALUE,
     fontSize: Int = 32,
 ) {
+    val shown = typed(text, visibleChars)
     val density = LocalDensity.current
     val base = TextStyle(
         fontFamily = RammettoOne,
@@ -184,8 +186,8 @@ fun StickerText(
         )
     )
     Box(modifier.padding(horizontal = 6.dp), contentAlignment = Alignment.Center) {
-        Text(text = text, style = outline)
-        Text(text = text, style = base.copy(color = CrossPromoColors.StickerInk))
+        Text(text = shown, style = outline)
+        Text(text = shown, style = base.copy(color = CrossPromoColors.StickerInk))
     }
 }
 

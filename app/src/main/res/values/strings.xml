@@ -57,6 +57,7 @@
     <!-- Global-->
     <string name="btn_copy">Copy</string>
     <string name="btn_close">Close</string>
+    <string name="btn_about">About</string>
     <string name="btn_clear">Clear</string>
     <string name="usb_title" translatable="false">USB Setup</string>
     <string name="flash_title" translatable="false">Firmware Flash</string>
@@ -68,9 +69,6 @@
 
     <string name="promo_greeting">Hi, I\'m Daniele</string>
     <string name="promo_intro">I\'m the developer of EspToolbox. I also made Remocat.</string>
-    <string name="promo_remocat_tagline">Who\'s trying to unlock your phone?</string>
-    <string name="promo_remocat_desc">If a face that isn\'t yours tries to unlock it, Remocat quietly snaps a photo.</string>
-    <string name="promo_face_recognized">Face recognized</string>
     <string name="promo_cta">Try Remocat on Play Store</string>
     <string name="promo_instagram">Follow me on Instagram</string>
     <string name="promo_photo_cd">Photo of Daniele</string>

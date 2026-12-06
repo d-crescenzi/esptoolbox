@@ -46,6 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.presentation.cross_promo.CrossPromoEntryButton
 import com.crescenzi.esptoolbox.core.AppConstants.PICK_MIME_TYPE
 import com.crescenzi.esptoolbox.core.getFileNameWithoutBin
 import com.crescenzi.esptoolbox.presentation.main_shell.usb_flash.util.UsbUpdaterButtonsWidget
@@ -103,6 +104,7 @@ fun USBFlashScreen(usbFlashViewModel: USBFlashViewModel) {
 
         AppScaffold(
             title = stringResource(R.string.flash_title),
+            trailing = { CrossPromoEntryButton() },
             reserveTopBarSpace = true,
             scrollable = false,
             bottomBar = {

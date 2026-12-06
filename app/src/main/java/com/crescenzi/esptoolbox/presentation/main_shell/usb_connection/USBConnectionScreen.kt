@@ -21,6 +21,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.presentation.cross_promo.CrossPromoEntryButton
 import com.crescenzi.esp32.params.BaudRateFormat
 import com.crescenzi.esp32.params.SerialFormat
 import com.crescenzi.esp32.usb.model.UsbConnectionArgs
@@ -67,6 +68,7 @@ fun USBConnectionScreen(
 
         AppScaffold(
             title = stringResource(R.string.usb_title),
+            trailing = { CrossPromoEntryButton() },
             reserveTopBarSpace = true,
             scrollable = false,
             bottomBar = {
