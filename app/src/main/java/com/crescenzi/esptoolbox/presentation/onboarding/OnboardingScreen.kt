@@ -101,7 +101,6 @@ fun OnboardingScreen(
                             }
                             launchSingleTop = true
                         }
-                        // == First time only: cross promo on top of UsbPage, closing it pops back == //
                         if (onboardingViewModel.consumeCrossPromo()) {
                             navController.navigate(CrossPromoPage) {
                                 launchSingleTop = true

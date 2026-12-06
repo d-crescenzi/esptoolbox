@@ -1,59 +1,343 @@
 package com.crescenzi.esptoolbox.presentation.cross_promo
 
+import android.content.ActivityNotFoundException
+import android.content.Context
+import android.content.Intent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.CubicBezierEasing
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.ArrowOutward
 import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.PlainTooltip
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TooltipAnchorPosition
+import androidx.compose.material3.TooltipBox
+import androidx.compose.material3.TooltipDefaults
+import androidx.compose.material3.rememberTooltipState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.lifecycle.compose.dropUnlessResumed
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.core.AppConstants.INSTAGRAM_URL
+import com.crescenzi.esptoolbox.core.AppConstants.PLAY_STORE_MARKET_URL
+import com.crescenzi.esptoolbox.core.AppConstants.PLAY_STORE_WEB_URL
+import com.crescenzi.esptoolbox.core.AppConstants.REMOCAT_PACKAGE
 import com.crescenzi.esptoolbox.presentation.main_shell.LocalNavController
-import com.crescenzi.esptoolbox.presentation.widget.AppScaffold
-import com.crescenzi.esptoolbox.theme.LATERAL_PADDING
+import com.crescenzi.esptoolbox.presentation.widget.rememberDebouncedClick
+import com.crescenzi.esptoolbox.theme.CrossPromoColors
+import com.crescenzi.esptoolbox.theme.RammettoOne
+import com.crescenzi.esptoolbox.theme.SPACE_M
+import com.crescenzi.esptoolbox.theme.SPACE_S
+import com.crescenzi.esptoolbox.theme.SPACE_XL
+
+private val HeadlineEasing = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
 
 @Composable
 fun CrossPromoScreen() {
 
     val navController = LocalNavController.current
-
-    // == dropUnlessResumed: avoids double pops (which would also remove UsbPage) on fast taps == //
+    val context = LocalContext.current
     val onClose = dropUnlessResumed { navController.popBackStack() }
 
-    AppScaffold(
-        reserveTopBarSpace = true,
-        scrollable = false,
-        trailing = {
-            IconButton(onClick = onClose) {
-                Icon(
-                    imageVector = Icons.Rounded.Close,
-                    contentDescription = stringResource(R.string.btn_close)
+    val reduceMotion = rememberReduceMotion()
+    val clock = rememberLoopClock(enabled = !reduceMotion)
+    var revealed by remember { mutableStateOf(reduceMotion) }
+    val headline = remember { Animatable(if (reduceMotion) 1f else 0f) }
+
+    var heroDone by remember { mutableStateOf(reduceMotion) }
+    var headlineDone by remember { mutableStateOf(reduceMotion) }
+    val interactive = heroDone && headlineDone
+
+    LaunchedEffect(revealed) {
+        if (revealed) {
+            headline.animateTo(1f, tween(560, delayMillis = 120, easing = HeadlineEasing))
+            headlineDone = true
+        }
+    }
+
+    BackHandler(enabled = !interactive) {}
+
+    Box(
+        Modifier
+            .fillMaxSize()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+        PromoStarField(clock, Modifier.fillMaxSize())
+
+        Column(
+            Modifier
+                .fillMaxSize()
+                .windowInsetsPadding(WindowInsets.safeDrawing),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Spacer(Modifier.height(56.dp))
+
+            PromoHero(
+                reduceMotion = reduceMotion,
+                clock = clock,
+                onRevealed = { revealed = true },
+                onIntroFinished = { heroDone = true },
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(horizontal = SPACE_XL)
+            )
+
+            Column(
+                Modifier
+                    .weight(0.8f)
+                    .fillMaxWidth()
+                    .padding(horizontal = SPACE_XL),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                StickerText(
+                    text = stringResource(R.string.promo_greeting),
+                    modifier = Modifier.graphicsLayer {
+                        val h = headline.value
+                        alpha = h
+                        translationY = (1f - h) * 18.dp.toPx()
+                        rotationZ = -2.5f * h
+                        scaleX = 0.92f + 0.08f * h
+                        scaleY = 0.92f + 0.08f * h
+                    }
+                )
+
+                Spacer(Modifier.height(SPACE_S))
+
+                Text(
+                    text = stringResource(R.string.promo_intro),
+                    style = MaterialTheme.typography.bodyLarge.copy(lineBreak = LineBreak.Heading),
+                    color = CrossPromoColors.Muted,
+                    textAlign = TextAlign.Center
+                )
+            }
+
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = SPACE_XL)
+                    .padding(bottom = SPACE_S),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                PromoCta(
+                    text = stringResource(R.string.promo_cta),
+                    interactive = interactive,
+                    onTap = { context.openPlayStore(REMOCAT_PACKAGE) }
+                )
+
+                Spacer(Modifier.height(SPACE_S))
+
+                InstagramButton(
+                    interactive = interactive,
+                    onTap = { context.openUrl(INSTAGRAM_URL) }
                 )
             }
         }
-    ) {
-        Column(
+
+        CloseButton(
+            interactive = interactive,
+            onClose = onClose,
             modifier = Modifier
-                .fillMaxSize()
-                .padding(horizontal = LATERAL_PADDING),
-            verticalArrangement = Arrangement.Center,
-            horizontalAlignment = Alignment.CenterHorizontally
+                .align(Alignment.TopStart)
+                .windowInsetsPadding(WindowInsets.safeDrawing)
+                .padding(top = SPACE_S, start = SPACE_M)
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun PromoCta(text: String, interactive: Boolean, onTap: () -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val scale = rememberBounce(interactionSource, 0.96f)
+    val debounced = rememberDebouncedClick {
+        if (!interactive) return@rememberDebouncedClick
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onTap()
+    }
+
+    Button(
+        onClick = debounced,
+        shapes = ButtonDefaults.shapes(),
+        colors = ButtonDefaults.buttonColors(
+            containerColor = CrossPromoColors.Mint,
+            contentColor = CrossPromoColors.OnMint
+        ),
+        interactionSource = interactionSource,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+    ) {
+        Text(
+            text = text,
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = RammettoOne,
+                fontWeight = FontWeight.Normal,
+                fontSize = 15.sp
+            ),
+            textAlign = TextAlign.Center,
+            modifier = Modifier.weight(1f, fill = false)
+        )
+        Spacer(Modifier.size(SPACE_S))
+        Icon(
+            imageVector = Icons.Rounded.ArrowOutward,
+            contentDescription = null,
+            modifier = Modifier.size(20.dp)
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun InstagramButton(interactive: Boolean, onTap: () -> Unit) {
+    val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val scale = rememberBounce(interactionSource, 0.94f)
+    val debounced = rememberDebouncedClick {
+        if (!interactive) return@rememberDebouncedClick
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onTap()
+    }
+
+    TextButton(
+        onClick = debounced,
+        shapes = ButtonDefaults.shapes(),
+        colors = ButtonDefaults.textButtonColors(contentColor = CrossPromoColors.Sticker),
+        interactionSource = interactionSource,
+        modifier = Modifier
+            .heightIn(min = 48.dp)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_promo_instagram),
+            contentDescription = null,
+            modifier = Modifier.size(ButtonDefaults.IconSize)
+        )
+        Spacer(Modifier.size(ButtonDefaults.IconSpacing))
+        Text(
+            text = stringResource(R.string.promo_instagram),
+            style = MaterialTheme.typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
+            textAlign = TextAlign.Center,
+            maxLines = 1,
+            softWrap = false,
+            autoSize = TextAutoSize.StepBased(
+                minFontSize = 10.sp,
+                maxFontSize = MaterialTheme.typography.bodyLarge.fontSize
+            )
+        )
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
+@Composable
+private fun CloseButton(interactive: Boolean, onClose: () -> Unit, modifier: Modifier = Modifier) {
+    val haptic = LocalHapticFeedback.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val scale = rememberBounce(interactionSource, 0.82f)
+    val debounced = rememberDebouncedClick {
+        if (!interactive) return@rememberDebouncedClick
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onClose()
+    }
+    val description = stringResource(R.string.btn_close)
+
+    TooltipBox(
+        positionProvider = TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Below),
+        tooltip = { PlainTooltip { Text(description) } },
+        state = rememberTooltipState(),
+        modifier = modifier
+    ) {
+        FilledIconButton(
+            onClick = debounced,
+            shapes = IconButtonDefaults.shapes(),
+            colors = IconButtonDefaults.filledIconButtonColors(
+                containerColor = CrossPromoColors.Sticker,
+                contentColor = CrossPromoColors.StickerInk
+            ),
+            interactionSource = interactionSource,
+            modifier = Modifier
+                .size(48.dp)
+                .graphicsLayer {
+                    scaleX = scale
+                    scaleY = scale
+                }
         ) {
-            Text(
-                text = "Cross promotion — stub",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                textAlign = TextAlign.Center
+            Icon(
+                imageVector = Icons.Rounded.Close,
+                contentDescription = description,
+                modifier = Modifier.size(24.dp)
             )
         }
+    }
+}
+
+private fun Context.openPlayStore(packageName: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, "$PLAY_STORE_MARKET_URL$packageName".toUri()))
+    } catch (_: ActivityNotFoundException) {
+        openUrl("$PLAY_STORE_WEB_URL$packageName")
+    }
+}
+
+private fun Context.openUrl(url: String) {
+    try {
+        startActivity(Intent(Intent.ACTION_VIEW, url.toUri()))
+    } catch (_: ActivityNotFoundException) {
+        return
     }
 }

@@ -52,4 +52,14 @@
     <string name="get_started_tool">开始使用</string>
     <string name="go_tool">继续</string>
     <string name="grant_permission_tool">授予权限</string>
+
+    <string name="promo_greeting">你好，我是 Daniele</string>
+    <string name="promo_intro">我是 EspToolbox 的开发者，我还做了 Remocat。</string>
+    <string name="promo_remocat_tagline">谁在试图解锁你的手机？</string>
+    <string name="promo_remocat_desc">如果有不是你的脸尝试解锁，Remocat 会悄悄拍下一张照片。</string>
+    <string name="promo_face_recognized">已识别面孔</string>
+    <string name="promo_cta">在 Play 商店试试 Remocat</string>
+    <string name="promo_instagram">在 Instagram 上关注我</string>
+    <string name="promo_photo_cd">Daniele 的照片</string>
+
 </resources>

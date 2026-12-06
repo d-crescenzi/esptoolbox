@@ -65,6 +65,7 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.core.AppConstants.MOCK_ALWAYS_SHOW_CROSS_PROMO
 import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_COLOR
 import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_OFFSET
 import com.crescenzi.esp32.LogRepo
@@ -153,6 +154,11 @@ fun MainShell(
         if (current == null || current.route == null) {
             navController.navigate(OnboardingPage) {
                 popUpTo(0)
+            }
+        }
+        if (MOCK_ALWAYS_SHOW_CROSS_PROMO) {
+            navController.navigate(CrossPromoPage) {
+                launchSingleTop = true
             }
         }
     }

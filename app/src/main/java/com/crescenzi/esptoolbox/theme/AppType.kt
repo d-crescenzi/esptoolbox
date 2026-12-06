@@ -14,6 +14,11 @@ val GoogleSansFlex =
         Font(R.font.google_sans_flex_bold, FontWeight.Bold),
     )
 
+val RammettoOne =
+    FontFamily(
+        Font(R.font.rammetto_one_regular, FontWeight.Normal),
+    )
+
 val AppTypography: Typography =
     Typography().run {
         copy(

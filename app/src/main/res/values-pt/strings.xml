@@ -52,4 +52,14 @@
     <string name="get_started_tool">Começar</string>
     <string name="go_tool">Avançar</string>
     <string name="grant_permission_tool">Conceder permissão</string>
+
+    <string name="promo_greeting">Oi, eu sou o Daniele</string>
+    <string name="promo_intro">Sou o desenvolvedor do EspToolbox. Também criei o Remocat.</string>
+    <string name="promo_remocat_tagline">Quem está tentando desbloquear seu celular?</string>
+    <string name="promo_remocat_desc">Se um rosto que não é o seu tentar desbloqueá-lo, o Remocat tira uma foto em silêncio.</string>
+    <string name="promo_face_recognized">Rosto reconhecido</string>
+    <string name="promo_cta">Experimente o Remocat na Play Store</string>
+    <string name="promo_instagram">Me siga no Instagram</string>
+    <string name="promo_photo_cd">Foto do Daniele</string>
+
 </resources>

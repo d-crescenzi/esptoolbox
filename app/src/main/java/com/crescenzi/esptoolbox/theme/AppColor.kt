@@ -4,6 +4,19 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 
+object CrossPromoColors {
+    val Card = Color(0xFF0B3B33)
+    val CardBorder = Color(0xFF1B5A4E)
+    val Mint = Color(0xFF1DCD98)
+    val OnMint = Color(0xFF0E1412)
+    val Muted = Color(0xFFA3C4B9)
+    val StickerInk = Color(0xFF111111)
+    val Sticker = Color(0xFFFFFFFF)
+    val Coral = Color(0xFFFF4F79)
+    val Sun = Color(0xFFFFAE1F)
+    val Sky = Color(0xFF2FB3F0)
+}
+
 fun appDarkColorScheme(): ColorScheme =
     darkColorScheme(
         primary = Color(0xFFFFFFFF),

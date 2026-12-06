@@ -31,4 +31,11 @@ object AppConstants {
     val NAV_DOT_OFFSET = 2.dp
 
     const val PICK_MIME_TYPE="application/octet-stream"
+
+    const val MOCK_ALWAYS_SHOW_CROSS_PROMO = true
+
+    const val REMOCAT_PACKAGE = "com.crescenzi.remocat"
+    const val PLAY_STORE_MARKET_URL = "market://details?id="
+    const val PLAY_STORE_WEB_URL = "https://play.google.com/store/apps/details?id="
+    const val INSTAGRAM_URL = "https://www.instagram.com/d_crescenzi/"
 }

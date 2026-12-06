@@ -66,4 +66,14 @@
     <string name="go_tool">Go</string>
     <string name="grant_permission_tool">Grant Permission</string>
 
+    <string name="promo_greeting">Hi, I\'m Daniele</string>
+    <string name="promo_intro">I\'m the developer of EspToolbox. I also made Remocat.</string>
+    <string name="promo_remocat_tagline">Who\'s trying to unlock your phone?</string>
+    <string name="promo_remocat_desc">If a face that isn\'t yours tries to unlock it, Remocat quietly snaps a photo.</string>
+    <string name="promo_face_recognized">Face recognized</string>
+    <string name="promo_cta">Try Remocat on Play Store</string>
+    <string name="promo_instagram">Follow me on Instagram</string>
+    <string name="promo_photo_cd">Photo of Daniele</string>
+    <string name="promo_remocat_name" translatable="false">Remocat</string>
+
 </resources>
