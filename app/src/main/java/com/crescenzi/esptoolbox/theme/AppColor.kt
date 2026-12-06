@@ -5,8 +5,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 
 object CrossPromoColors {
-    val Card = Color(0xFF0B3B33)
-    val CardBorder = Color(0xFF1B5A4E)
     val Mint = Color(0xFF17CE96)
     val MintGlow = Color(0xFF6FF0C4)
     val OnMint = Color(0xFF0E1412)
