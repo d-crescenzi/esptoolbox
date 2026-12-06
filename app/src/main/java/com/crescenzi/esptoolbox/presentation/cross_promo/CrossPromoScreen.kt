@@ -93,7 +93,7 @@ private const val TITLE_CHAR_MILLIS = 55L
 private const val INTRO_CHAR_MILLIS = 22L
 
 @Composable
-fun CrossPromoScreen() {
+fun CrossPromoScreen(firstLaunch: Boolean) {
 
     val navController = LocalNavController.current
     val context = LocalContext.current
@@ -113,6 +113,7 @@ fun CrossPromoScreen() {
     var heroDone by remember { mutableStateOf(reduceMotion) }
     var headlineDone by remember { mutableStateOf(reduceMotion) }
     val interactive = heroDone && headlineDone
+    val unlocked = interactive || !firstLaunch
 
     LaunchedEffect(revealed) {
         if (revealed && !headlineDone) {
@@ -133,7 +134,7 @@ fun CrossPromoScreen() {
         }
     }
 
-    BackHandler(enabled = !interactive) {}
+    BackHandler(enabled = !unlocked) {}
 
     Box(
         Modifier
@@ -193,7 +194,7 @@ fun CrossPromoScreen() {
             ) {
                 PromoCta(
                     text = stringResource(R.string.promo_cta),
-                    interactive = interactive,
+                    interactive = unlocked,
                     nudge = interactive && !reduceMotion,
                     onTap = { context.openPlayStore(REMOCAT_PACKAGE) }
                 )
@@ -201,14 +202,14 @@ fun CrossPromoScreen() {
                 Spacer(Modifier.height(SPACE_S))
 
                 InstagramButton(
-                    interactive = interactive,
+                    interactive = unlocked,
                     onTap = { context.openUrl(INSTAGRAM_URL) }
                 )
             }
         }
 
         CloseButton(
-            interactive = interactive,
+            interactive = unlocked,
             onClose = onClose,
             modifier = Modifier
                 .align(Alignment.TopStart)

@@ -65,7 +65,6 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
 import com.crescenzi.esptoolbox.R
-import com.crescenzi.esptoolbox.core.AppConstants.MOCK_ALWAYS_SHOW_CROSS_PROMO
 import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_COLOR
 import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_OFFSET
 import com.crescenzi.esp32.LogRepo
@@ -104,7 +103,7 @@ object LogPage
 object WifiPage
 
 @Serializable
-object CrossPromoPage
+data class CrossPromoPage(val firstLaunch: Boolean = false)
 
 @Serializable
 data class RequirementPage(val titleRes: Int, val subtitleRes: Int)
@@ -156,11 +155,6 @@ fun MainShell(
                 popUpTo(0)
             }
         }
-        if (MOCK_ALWAYS_SHOW_CROSS_PROMO) {
-            navController.navigate(CrossPromoPage) {
-                launchSingleTop = true
-            }
-        }
     }
 
     val logRepo = koinInject<LogRepo>()
@@ -185,6 +179,12 @@ fun MainShell(
     LaunchedEffect(logs.size) {
         if (currentWorkspace != Workspace.LOG) {
             showBadge.value = true
+        }
+    }
+
+    LaunchedEffect(currentWorkspace) {
+        if (currentWorkspace == Workspace.LOG) {
+            showBadge.value = false
         }
     }
 
@@ -257,7 +257,7 @@ fun MainShell(
                         WIFIConnectionScreen(koinViewModel(viewModelStoreOwner = it))
                     }
                     composable<CrossPromoPage> {
-                        CrossPromoScreen()
+                        CrossPromoScreen(firstLaunch = it.toRoute<CrossPromoPage>().firstLaunch)
                     }
                     composable<RequirementPage> {
                         val args = it.toRoute<RequirementPage>()

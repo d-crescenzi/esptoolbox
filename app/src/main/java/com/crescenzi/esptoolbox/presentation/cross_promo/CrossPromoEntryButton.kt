@@ -14,7 +14,7 @@ import com.crescenzi.esptoolbox.presentation.widget.AppIconButton
 fun CrossPromoEntryButton() {
     val navController = LocalNavController.current
     val openPromo = dropUnlessResumed {
-        navController.navigate(CrossPromoPage) { launchSingleTop = true }
+        navController.navigate(CrossPromoPage()) { launchSingleTop = true }
     }
     AppIconButton(
         icon = Icons.Rounded.Info,

@@ -14,8 +14,8 @@ android {
         applicationId = "com.crescenzi.esptoolbox"
         minSdk = 27
         targetSdk = 37
-        versionCode = 6
-        versionName = "2.0.0"
+        versionCode = 7
+        versionName = "2.1.0"
 
         /* == To avoid resource contamination, supported languages: En, It == */
         androidResources.localeFilters.addAll(listOf("it", "hi", "es", "fr", "de", "zh", "ja", "pt"))

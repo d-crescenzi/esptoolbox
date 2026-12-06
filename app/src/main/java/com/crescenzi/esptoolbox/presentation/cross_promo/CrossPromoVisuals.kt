@@ -18,21 +18,13 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Face
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.Memory
-import androidx.compose.material.icons.rounded.PhotoCamera
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,7 +56,6 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -191,7 +182,7 @@ fun StickerText(
     }
 }
 
-private enum class StickerKind { FACE, SPARKLE, LOCK, CHIP, CAMERA, SPARKLE_SMALL }
+private enum class StickerKind { SPARKLE, SPARKLE_SMALL }
 
 private class StickerSpec(
     val kind: StickerKind,
@@ -204,11 +195,7 @@ private class StickerSpec(
 )
 
 private val stickerSpecs = listOf(
-    StickerSpec(StickerKind.FACE, 0.56f, -0.44f, 58.dp, 12f, 0.1f, 2),
     StickerSpec(StickerKind.SPARKLE, -0.6f, -0.4f, 44.dp, -8f, 0.35f, 3),
-    StickerSpec(StickerKind.LOCK, -0.64f, 0.04f, 54.dp, -12f, 0.6f, 2),
-    StickerSpec(StickerKind.CHIP, 0.68f, 0.14f, 52.dp, 9f, 0.85f, 3),
-    StickerSpec(StickerKind.CAMERA, -0.47f, 0.5f, 46.dp, -6f, 0.2f, 2),
     StickerSpec(StickerKind.SPARKLE_SMALL, 0.72f, -0.22f, 26.dp, 14f, 0.5f, 4),
 )
 
@@ -473,30 +460,7 @@ private fun PhotoSnapshot(
 @Composable
 private fun Sticker(spec: StickerSpec, size: Dp, clock: State<Float>) {
     when (spec.kind) {
-        StickerKind.FACE -> IconSticker(Icons.Rounded.Face, CrossPromoColors.Mint, size)
         StickerKind.SPARKLE, StickerKind.SPARKLE_SMALL -> SparkleSticker(spec, size, clock)
-        StickerKind.LOCK -> IconSticker(Icons.Rounded.LockOpen, CrossPromoColors.Coral, size)
-        StickerKind.CHIP -> IconSticker(Icons.Rounded.Memory, CrossPromoColors.Sun, size)
-        StickerKind.CAMERA -> IconSticker(Icons.Rounded.PhotoCamera, CrossPromoColors.Sky, size)
-    }
-}
-
-@Composable
-private fun IconSticker(icon: ImageVector, tint: Color, size: Dp) {
-    val shape = RoundedCornerShape(size * 0.34f)
-    Box(
-        Modifier
-            .size(size)
-            .shadow(8.dp, shape)
-            .background(CrossPromoColors.Sticker, shape),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            imageVector = icon,
-            contentDescription = null,
-            tint = tint,
-            modifier = Modifier.size(size * 0.58f)
-        )
     }
 }
 

@@ -102,7 +102,7 @@ fun OnboardingScreen(
                             launchSingleTop = true
                         }
                         if (onboardingViewModel.consumeCrossPromo()) {
-                            navController.navigate(CrossPromoPage) {
+                            navController.navigate(CrossPromoPage(firstLaunch = true)) {
                                 launchSingleTop = true
                             }
                         }

@@ -32,8 +32,6 @@ object AppConstants {
 
     const val PICK_MIME_TYPE="application/octet-stream"
 
-    const val MOCK_ALWAYS_SHOW_CROSS_PROMO = true
-
     const val REMOCAT_PACKAGE = "com.crescenzi.remocat"
     const val PLAY_STORE_MARKET_URL = "market://details?id="
     const val PLAY_STORE_WEB_URL = "https://play.google.com/store/apps/details?id="
