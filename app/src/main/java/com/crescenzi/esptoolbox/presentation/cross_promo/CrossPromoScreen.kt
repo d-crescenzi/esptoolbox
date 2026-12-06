@@ -52,6 +52,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.Alignment
+import androidx.compose.animation.core.LinearOutSlowInEasing
 import kotlinx.coroutines.delay
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.withStyle
@@ -193,6 +194,7 @@ fun CrossPromoScreen() {
                 PromoCta(
                     text = stringResource(R.string.promo_cta),
                     interactive = interactive,
+                    nudge = interactive && !reduceMotion,
                     onTap = { context.openPlayStore(REMOCAT_PACKAGE) }
                 )
 
@@ -218,7 +220,17 @@ fun CrossPromoScreen() {
 
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-private fun PromoCta(text: String, interactive: Boolean, onTap: () -> Unit) {
+private fun PromoCta(text: String, interactive: Boolean, nudge: Boolean, onTap: () -> Unit) {
+    val attention = remember { Animatable(1f) }
+    LaunchedEffect(nudge) {
+        if (!nudge) return@LaunchedEffect
+        delay(220)
+        repeat(2) {
+            attention.animateTo(1.06f, tween(130, easing = LinearOutSlowInEasing))
+            attention.animateTo(1f, spring(dampingRatio = 0.3f, stiffness = Spring.StiffnessMedium))
+            delay(90)
+        }
+    }
     val haptic = LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val scale = rememberBounce(interactionSource, 0.96f)
@@ -240,8 +252,8 @@ private fun PromoCta(text: String, interactive: Boolean, onTap: () -> Unit) {
             .fillMaxWidth()
             .heightIn(min = 60.dp)
             .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
+                scaleX = scale * attention.value
+                scaleY = scale * attention.value
             }
     ) {
         Text(
