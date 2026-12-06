@@ -1,6 +1,7 @@
 package com.crescenzi.esptoolbox.di
 
 import com.crescenzi.esp32.LogRepo
+import com.crescenzi.esptoolbox.core.AppPreferences
 import com.crescenzi.esptoolbox.presentation.DeviceHardwareStatus
 import com.crescenzi.esp32.usb.UsbRepo
 import com.crescenzi.esp32.firmware.EspRepo
@@ -16,13 +17,14 @@ import org.koin.dsl.module
 val repositories = module {
     single { LogRepo() }
     single { DeviceHardwareStatus() }
+    single { AppPreferences(get()) }
     single { EspRepo(get()) }
     single { UsbRepo(get(), get()) }
     single { EspTouchRepo() }
 }
 
 val viewModels = module {
-    viewModel { OnboardingViewModel(get()) }
+    viewModel { OnboardingViewModel(get(), get()) }
     viewModel { LogViewModel(get()) }
     viewModel { USBConnectionViewModel(get(), get(), get(), get()) }
     viewModel { USBFlashViewModel(get(), get(), get()) }

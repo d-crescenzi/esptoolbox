@@ -69,6 +69,7 @@ import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_COLOR
 import com.crescenzi.esptoolbox.core.AppConstants.NAV_DOT_OFFSET
 import com.crescenzi.esp32.LogRepo
 import com.crescenzi.esptoolbox.presentation.DeviceHardwareStatus
+import com.crescenzi.esptoolbox.presentation.cross_promo.CrossPromoScreen
 import com.crescenzi.esptoolbox.presentation.onboarding.OnboardingScreen
 import com.crescenzi.esptoolbox.presentation.requirement.RequirementScreen
 import com.crescenzi.esptoolbox.presentation.main_shell.logs.LogScreen
@@ -100,6 +101,9 @@ object LogPage
 
 @Serializable
 object WifiPage
+
+@Serializable
+object CrossPromoPage
 
 @Serializable
 data class RequirementPage(val titleRes: Int, val subtitleRes: Int)
@@ -245,6 +249,9 @@ fun MainShell(
                     }
                     composable<WifiPage> {
                         WIFIConnectionScreen(koinViewModel(viewModelStoreOwner = it))
+                    }
+                    composable<CrossPromoPage> {
+                        CrossPromoScreen()
                     }
                     composable<RequirementPage> {
                         val args = it.toRoute<RequirementPage>()

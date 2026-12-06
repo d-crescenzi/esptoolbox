@@ -7,6 +7,7 @@
     <string name="usb_label">Usb</string>
     <string name="updater_label">Flash</string>
     <string name="btn_copy">コピー</string>
+    <string name="btn_close">閉じる</string>
     <string name="btn_clear">クリア</string>
     <string name="wifi_label">Wi-Fi</string>
 

@@ -7,6 +7,7 @@
     <string name="usb_label">Usb</string>
     <string name="updater_label">Flash</string>
     <string name="btn_copy">Copiar</string>
+    <string name="btn_close">Cerrar</string>
     <string name="btn_clear">Limpiar</string>
     <string name="wifi_label">Wi-Fi</string>
 

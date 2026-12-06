@@ -56,6 +56,7 @@
 
     <!-- Global-->
     <string name="btn_copy">Copy</string>
+    <string name="btn_close">Close</string>
     <string name="btn_clear">Clear</string>
     <string name="usb_title" translatable="false">USB Setup</string>
     <string name="flash_title" translatable="false">Firmware Flash</string>

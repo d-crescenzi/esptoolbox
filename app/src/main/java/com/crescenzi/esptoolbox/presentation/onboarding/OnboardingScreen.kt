@@ -41,6 +41,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.crescenzi.esptoolbox.R
+import com.crescenzi.esptoolbox.presentation.main_shell.CrossPromoPage
 import com.crescenzi.esptoolbox.presentation.main_shell.LocalNavController
 import com.crescenzi.esptoolbox.presentation.main_shell.OnboardingPage
 import com.crescenzi.esptoolbox.presentation.main_shell.UsbPage
@@ -99,6 +100,12 @@ fun OnboardingScreen(
                                 inclusive = true
                             }
                             launchSingleTop = true
+                        }
+                        // == First time only: cross promo on top of UsbPage, closing it pops back == //
+                        if (onboardingViewModel.consumeCrossPromo()) {
+                            navController.navigate(CrossPromoPage) {
+                                launchSingleTop = true
+                            }
                         }
                     }
                 }
