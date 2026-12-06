@@ -18,7 +18,6 @@
     <string name="location_req_body">Activa la ubicación desde los ajustes</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">Nota: si usas un Chromebook o un dispositivo con varios puertos USB, no puedes conectar más de un dispositivo ESP a la vez.</string>
     <string name="usb_version">Versión</string>
     <string name="usb_manufacturer">Fabricante</string>
     <string name="usb_vendor_id">ID de proveedor</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">Flasheo ya en curso</string>
     <string name="flash_do_not_disconnect_usb">Detección del chip completada, NO desconectes el USB ni salgas de la pantalla</string>
     <string name="flash_rst">¡PULSA AHORA EL BOTÓN RESET!</string>
-    <string name="invalid_file_detected">Archivo no válido detectado</string>
-    <string name="files_description">Selecciona uno o más archivos .bin para flashear y define su dirección. Si el flasheo falla, inténtalo de nuevo: algunos ESP requieren varios intentos.</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">Ten en cuenta que el ESP solo admite redes de 2.4GHz. Asegúrate de estar conectado a la banda correcta o configura tu router de doble banda para usar 2.4GHz.</string>
     <string name="broadcast_warning">Iniciando el escaneo local, no toques tu ESP</string>
     <string name="permission_required">Permiso requerido</string>
     <string name="location_lost_title">Ubicación necesaria</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">Empezar</string>
-    <string name="get_started_subtitle">Completa estas comprobaciones antes de continuar.</string>
     <string name="go_tool">Ir</string>
     <string name="grant_permission_tool">Conceder permiso</string>
 </resources>

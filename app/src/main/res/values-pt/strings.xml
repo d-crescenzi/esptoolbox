@@ -18,7 +18,6 @@
     <string name="location_req_body">Ative a localização nas configurações</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">Observação: se você estiver usando um Chromebook ou um dispositivo com várias portas USB, não é possível conectar mais de um dispositivo ESP ao mesmo tempo.</string>
     <string name="usb_version">Versão</string>
     <string name="usb_manufacturer">Fabricante</string>
     <string name="usb_vendor_id">ID do fornecedor</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">Gravação já em andamento</string>
     <string name="flash_do_not_disconnect_usb">Detecção do chip concluída, NÃO desconecte o USB nem saia da tela</string>
     <string name="flash_rst">PRESSIONE AGORA O BOTÃO RESET!!</string>
-    <string name="invalid_file_detected">Arquivo inválido detectado</string>
-    <string name="files_description">Selecione um ou mais arquivos .bin para gravar e defina seus endereços. Se a gravação falhar, tente novamente — alguns ESPs precisam de várias tentativas.</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">Observe que o ESP só suporta redes de 2.4GHz. Verifique se você está conectado à banda correta ou configure seu roteador dual-band para usar 2.4GHz.</string>
     <string name="broadcast_warning">Iniciando a varredura local, não toque no seu ESP</string>
     <string name="permission_required">Permissão necessária</string>
     <string name="location_lost_title">Localização necessária</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">Começar</string>
-    <string name="get_started_subtitle">Conclua estas verificações antes de continuar.</string>
     <string name="go_tool">Avançar</string>
     <string name="grant_permission_tool">Conceder permissão</string>
 </resources>

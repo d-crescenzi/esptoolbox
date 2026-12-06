@@ -18,7 +18,6 @@
     <string name="location_req_body">設定から位置情報を有効にしてください</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">注意：Chromebook や複数の USB ポートを持つデバイスを使用している場合、同時に接続できる ESP デバイスは 1 台のみです。</string>
     <string name="usb_version">バージョン</string>
     <string name="usb_manufacturer">メーカー</string>
     <string name="usb_vendor_id">ベンダー ID</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">書き込みはすでに実行中です</string>
     <string name="flash_do_not_disconnect_usb">チップの検出が完了しました。USB を抜いたり画面を離れたりしないでください</string>
     <string name="flash_rst">今すぐ RESET ボタンを押してください！！</string>
-    <string name="invalid_file_detected">無効なファイルが検出されました</string>
-    <string name="files_description">書き込む .bin ファイルを 1 つ以上選択し、アドレスを設定してください。書き込みに失敗した場合は再試行してください。複数回の試行が必要な ESP もあります。</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">ESP は 2.4GHz ネットワークのみに対応しています。正しい帯域に接続しているか確認するか、デュアルバンドルーターを 2.4GHz に設定してください。</string>
     <string name="broadcast_warning">ローカルスキャンを開始します。ESP に触れないでください</string>
     <string name="permission_required">権限が必要です</string>
     <string name="location_lost_title">位置情報が必要です</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">はじめに</string>
-    <string name="get_started_subtitle">続行する前にこれらの確認を完了してください。</string>
     <string name="go_tool">進む</string>
     <string name="grant_permission_tool">権限を許可</string>
 </resources>

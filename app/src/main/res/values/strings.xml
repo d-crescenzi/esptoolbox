@@ -1,6 +1,5 @@
 <resources>
     <string name="application_name" translatable="false">EspToolbox</string>
-    <string name="board_name" translatable="false">Esp</string>
 
     <string name="btn_connect">Connect</string>
 
@@ -19,7 +18,6 @@
 
 
     <!-- UsbConnectionScreen-->
-    <string name="usb_connection_info">Please note: if you are using a Chromebook or a device with multiple USB ports, you cannot connect more than one Esp device at the same time.</string>
     <string name="usb_version">Version</string>
     <string name="usb_manufacturer">Manufacturer</string>
     <string name="usb_vendor_id">Vendor ID</string>
@@ -27,7 +25,6 @@
     <string name="usb_port">Port</string>
     <string name="connection_successfully">Esp has successfully connected to Wi-Fi</string>
     <string name="ssid_placeholder" translatable="false">SSID</string>
-    <string name="pwd_placeholder" translatable="false">Password</string>
 
     <!-- UsbUpdaterScreen-->
     <string name="btn_flash" translatable="false">Flash</string>
@@ -37,12 +34,9 @@
     <string name="flash_in_progress_warning">Flash already in progress</string>
     <string name="flash_do_not_disconnect_usb">Chip detection completed,DO NOT disconnect USB or navigate away</string>
     <string name="flash_rst">NOW PRESS THE RESET BTN !!</string>
-    <string name="invalid_file_detected">Invalid file detected</string>
-    <string name="files_description">Select one or more .bin files to flash and set their addresses. If flashing fails, try again—some ESPs need multiple attempts.</string>
 
 
     <!-- WifiScreen-->
-    <string name="wifi_connection_title">Note that Esp supports only 2.4GHz connections. Make sure you are connected to the correct band or configure your dual-band router to use 2.4GHz.</string>
     <string name="wifi_pwd_hint" translatable="false">Password (optional)</string>
     <string name="broadcast_warning">Starting local scanning, don\'t touch your ESP</string>
     <string name="permission_required">Permission Required</string>
@@ -61,7 +55,6 @@
     <string name="error_file_permission">The app does not have permission to access this file. Please check your settings.</string>
 
     <!-- Global-->
-    <string name="usb_up_title" translatable="false">USB · SERIAL</string>
     <string name="btn_copy">Copy</string>
     <string name="btn_clear">Clear</string>
     <string name="usb_title" translatable="false">USB Setup</string>
@@ -69,7 +62,6 @@
     <string name="log_title" translatable="false">Logs</string>
     <string name="wifi_title" translatable="false">Wi-Fi Setup (only 2.4GHz)</string>
     <string name="get_started_tool">Get Started</string>
-    <string name="get_started_subtitle">Complete these checks before continuing.</string>
     <string name="go_tool">Go</string>
     <string name="grant_permission_tool">Grant Permission</string>
 

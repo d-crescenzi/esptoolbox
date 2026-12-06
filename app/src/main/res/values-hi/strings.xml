@@ -18,7 +18,6 @@
     <string name="location_req_body">सेटिंग्स से लोकेशन चालू करें</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">ध्यान दें: यदि आप Chromebook या कई USB पोर्ट वाला डिवाइस उपयोग कर रहे हैं, तो एक समय में एक से अधिक ESP डिवाइस कनेक्ट नहीं कर सकते।</string>
     <string name="usb_version">संस्करण</string>
     <string name="usb_manufacturer">निर्माता</string>
     <string name="usb_vendor_id">वेंडर ID</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">फ़्लैश पहले से चल रहा है</string>
     <string name="flash_do_not_disconnect_usb">चिप की पहचान पूरी हुई, USB न निकालें और स्क्रीन न बदलें</string>
     <string name="flash_rst">अब RESET बटन दबाएँ !!</string>
-    <string name="invalid_file_detected">अमान्य फ़ाइल मिली</string>
-    <string name="files_description">फ़्लैश करने के लिए एक या अधिक .bin फ़ाइलें चुनें और उनका पता सेट करें। यदि फ़्लैश विफल हो जाए, तो फिर से प्रयास करें — कुछ ESP को कई प्रयासों की आवश्यकता होती है।</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">ध्यान दें कि ESP केवल 2.4GHz नेटवर्क का समर्थन करता है। सुनिश्चित करें कि आप सही बैंड से जुड़े हैं या अपने डुअल-बैंड राउटर को 2.4GHz पर सेट करें।</string>
     <string name="broadcast_warning">लोकल स्कैन शुरू हो रहा है, अपने ESP को न छुएँ</string>
     <string name="permission_required">अनुमति आवश्यक</string>
     <string name="location_lost_title">लोकेशन आवश्यक</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">शुरू करें</string>
-    <string name="get_started_subtitle">आगे बढ़ने से पहले ये जाँचें पूरी करें।</string>
     <string name="go_tool">आगे बढ़ें</string>
     <string name="grant_permission_tool">अनुमति दें</string>
 </resources>

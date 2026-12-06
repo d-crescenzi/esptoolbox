@@ -18,7 +18,6 @@
     <string name="location_req_body">Activez la localisation dans les paramètres</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">Remarque : si vous utilisez un Chromebook ou un appareil avec plusieurs ports USB, vous ne pouvez pas connecter plus d\'un appareil ESP à la fois.</string>
     <string name="usb_version">Version</string>
     <string name="usb_manufacturer">Fabricant</string>
     <string name="usb_vendor_id">ID fournisseur</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">Flash déjà en cours</string>
     <string name="flash_do_not_disconnect_usb">Détection de la puce terminée, NE débranchez PAS l\'USB et ne quittez pas l\'écran</string>
     <string name="flash_rst">APPUYEZ MAINTENANT SUR LE BOUTON RESET !</string>
-    <string name="invalid_file_detected">Fichier non valide détecté</string>
-    <string name="files_description">Sélectionnez un ou plusieurs fichiers .bin à flasher et définissez leur adresse. Si le flash échoue, réessayez — certains ESP nécessitent plusieurs tentatives.</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">Notez que l\'ESP ne prend en charge que les réseaux 2.4GHz. Vérifiez que vous êtes connecté à la bonne bande ou configurez votre routeur bi-bande pour utiliser le 2.4GHz.</string>
     <string name="broadcast_warning">Démarrage du scan local, ne touchez pas votre ESP</string>
     <string name="permission_required">Autorisation requise</string>
     <string name="location_lost_title">Localisation requise</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">Commencer</string>
-    <string name="get_started_subtitle">Terminez ces vérifications avant de continuer.</string>
     <string name="go_tool">Continuer</string>
     <string name="grant_permission_tool">Accorder l\'autorisation</string>
 </resources>

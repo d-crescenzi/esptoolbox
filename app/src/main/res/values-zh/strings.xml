@@ -18,7 +18,6 @@
     <string name="location_req_body">请在设置中开启位置信息</string>
 
     <!-- USBConnectionScreen-->
-    <string name="usb_connection_info">注意：如果你使用 Chromebook 或带有多个 USB 接口的设备，一次只能连接一个 ESP 设备。</string>
     <string name="usb_version">版本</string>
     <string name="usb_manufacturer">制造商</string>
     <string name="usb_vendor_id">供应商 ID</string>
@@ -30,11 +29,8 @@
     <string name="flash_in_progress_warning">烧录已在进行中</string>
     <string name="flash_do_not_disconnect_usb">芯片检测完成，请勿断开 USB 或离开此页面</string>
     <string name="flash_rst">现在请按下 RESET 按钮！！</string>
-    <string name="invalid_file_detected">检测到无效文件</string>
-    <string name="files_description">选择一个或多个要烧录的 .bin 文件并设置其地址。如果烧录失败，请重试——部分 ESP 需要多次尝试。</string>
 
     <!-- WIFIConnectionScreen-->
-    <string name="wifi_connection_title">请注意，ESP 仅支持 2.4GHz 网络。请确保连接到正确的频段，或将双频路由器设置为 2.4GHz。</string>
     <string name="broadcast_warning">正在开始本地扫描，请勿触碰你的 ESP</string>
     <string name="permission_required">需要权限</string>
     <string name="location_lost_title">需要位置信息</string>
@@ -53,7 +49,6 @@
 
     <!-- Global-->
     <string name="get_started_tool">开始使用</string>
-    <string name="get_started_subtitle">继续前请完成这些检查。</string>
     <string name="go_tool">继续</string>
     <string name="grant_permission_tool">授予权限</string>
 </resources>
