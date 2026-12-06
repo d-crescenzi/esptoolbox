@@ -73,6 +73,7 @@ import com.crescenzi.esptoolbox.presentation.main_shell.LocalNavController
 import com.crescenzi.esptoolbox.presentation.widget.rememberDebouncedClick
 import com.crescenzi.esptoolbox.theme.CrossPromoColors
 import com.crescenzi.esptoolbox.theme.RammettoOne
+import com.crescenzi.esptoolbox.theme.SPACE_L
 import com.crescenzi.esptoolbox.theme.SPACE_M
 import com.crescenzi.esptoolbox.theme.SPACE_S
 import com.crescenzi.esptoolbox.theme.SPACE_XL
@@ -149,7 +150,7 @@ fun CrossPromoScreen() {
                     }
                 )
 
-                Spacer(Modifier.height(SPACE_S))
+                Spacer(Modifier.height(SPACE_L))
 
                 Text(
                     text = stringResource(R.string.promo_intro),

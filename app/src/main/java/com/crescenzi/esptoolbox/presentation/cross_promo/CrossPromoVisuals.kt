@@ -27,9 +27,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.Face
 import androidx.compose.material.icons.rounded.LockOpen
 import androidx.compose.material.icons.rounded.Memory
@@ -52,12 +50,9 @@ import com.crescenzi.esptoolbox.theme.SPACE_M
 import kotlinx.coroutines.joinAll
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.interaction.collectIsPressedAsState
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Button
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -95,6 +90,9 @@ import com.crescenzi.esptoolbox.theme.SPACE_XS
 import kotlinx.coroutines.launch
 import kotlin.math.PI
 import kotlin.math.sin
+import kotlin.math.hypot
+import kotlin.math.cos
+import androidx.compose.foundation.layout.Column
 import kotlin.random.Random
 
 private val EaseOutExpo = CubicBezierEasing(0.16f, 1f, 0.3f, 1f)
@@ -227,7 +225,9 @@ fun PromoHero(
     val enter = remember { Animatable(if (reduceMotion) 1f else 0f) }
     val scan = remember { Animatable(if (reduceMotion) 1f else 0f) }
     val flash = remember { Animatable(0f) }
-    val chip = remember { Animatable(if (reduceMotion) 1f else 0f) }
+    val reveal = remember { Animatable(if (reduceMotion) 1f else 0f) }
+    val burst = remember { Animatable(if (reduceMotion) 1f else 0f) }
+    val badge = remember { Animatable(if (reduceMotion) 1f else 0f) }
     val wiggle = remember { Animatable(0f) }
     val stickerScales = remember { stickerSpecs.map { Animatable(if (reduceMotion) 1f else 0f) } }
     var scanning by remember { mutableStateOf(!reduceMotion) }
@@ -241,30 +241,53 @@ fun PromoHero(
             return@LaunchedEffect
         }
         if (replay == 0) {
+            launch {
+                kotlinx.coroutines.delay(140)
+                haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
+            }
             enter.animateTo(1f, spring(dampingRatio = 0.7f, stiffness = Spring.StiffnessMediumLow))
         } else {
-            chip.snapTo(0f)
-            scan.snapTo(0f)
             launch { wiggle.animateTo(1f, tween(380, easing = EaseOutExpo)); wiggle.snapTo(0f) }
+            (stickerScales.map { scale -> launch { scale.animateTo(0f, tween(180)) } } + listOf(
+                launch { badge.animateTo(0f, tween(160)) },
+                launch { reveal.animateTo(0f, tween(340, easing = EaseOutExpo)) },
+                launch { scan.animateTo(0f, tween(340)) },
+            )).joinAll()
+            burst.snapTo(0f)
         }
         scanning = true
+        val ticks = launch {
+            while (true) {
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentFrequentTick)
+                kotlinx.coroutines.delay(85)
+            }
+        }
         scan.animateTo(1f, tween(950, easing = EaseScan))
+        ticks.cancel()
         scanning = false
         flash.snapTo(0.85f)
-        if (replay > 0) haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
         onRevealed()
         val flashJob = launch { flash.animateTo(0f, tween(520, easing = EaseOutExpo)) }
-        val chipJob = launch {
-            chip.animateTo(1f, spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow))
-        }
-        if (replay == 0) {
-            val stickerJobs = stickerScales.mapIndexed { index, scale ->
-                launch {
-                    kotlinx.coroutines.delay(90L + index * 70L)
-                    scale.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMediumLow))
-                }
+        val burstJob = launch { burst.animateTo(1f, tween(900, easing = EaseOutExpo)) }
+        val revealJob = launch { reveal.animateTo(1f, tween(620, delayMillis = 60, easing = EaseOutExpo)) }
+        val badgeJob = launch {
+            kotlinx.coroutines.delay(280)
+            launch {
+                kotlinx.coroutines.delay(120)
+                haptic.performHapticFeedback(HapticFeedbackType.ToggleOn)
             }
-            (stickerJobs + flashJob + chipJob).joinAll()
+            badge.animateTo(1f, spring(dampingRatio = 0.42f, stiffness = Spring.StiffnessLow))
+        }
+        val stickerJobs = stickerScales.mapIndexed { index, scale ->
+            launch {
+                kotlinx.coroutines.delay(520L + index * 90L)
+                haptic.performHapticFeedback(HapticFeedbackType.SegmentTick)
+                scale.animateTo(1f, spring(dampingRatio = 0.5f, stiffness = Spring.StiffnessMediumLow))
+            }
+        }
+        (stickerJobs + flashJob + burstJob + revealJob + badgeJob).joinAll()
+        if (replay == 0) {
             introDone = true
             onIntroFinished()
         }
@@ -291,12 +314,15 @@ fun PromoHero(
                 enter = enter,
                 scan = scan,
                 flash = flash,
-                chip = chip,
+                reveal = reveal,
+                burst = burst,
+                badge = badge,
+                clock = clock,
                 wiggle = wiggle,
                 scanning = scanning,
                 onTap = {
                     if (!reduceMotion && !scanning && introDone) {
-                        haptic.performHapticFeedback(HapticFeedbackType.Confirm)
+                        haptic.performHapticFeedback(HapticFeedbackType.GestureThresholdActivate)
                         replay++
                     }
                 }
@@ -339,15 +365,16 @@ private fun PhotoSnapshot(
     enter: Animatable<Float, *>,
     scan: Animatable<Float, *>,
     flash: Animatable<Float, *>,
-    chip: Animatable<Float, *>,
+    reveal: Animatable<Float, *>,
+    burst: Animatable<Float, *>,
+    badge: Animatable<Float, *>,
+    clock: State<Float>,
     wiggle: Animatable<Float, *>,
     scanning: Boolean,
     onTap: () -> Unit,
 ) {
     val outer = RoundedCornerShape(30.dp)
     val inner = RoundedCornerShape(25.dp)
-    val chipInteraction = remember { MutableInteractionSource() }
-    val chipBounce = rememberBounce(chipInteraction, 0.9f)
     val saturation = 0.1f + 0.9f * scan.value
     val matrix = remember(saturation) { ColorMatrix().apply { setToSaturation(saturation) } }
 
@@ -421,44 +448,16 @@ private fun PhotoSnapshot(
             }
         }
 
-        Button(
-            onClick = onTap,
-            shapes = ButtonDefaults.shapes(),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = CrossPromoColors.Mint,
-                contentColor = CrossPromoColors.OnMint
-            ),
-            elevation = ButtonDefaults.buttonElevation(defaultElevation = 4.dp, pressedElevation = 1.dp),
-            contentPadding = PaddingValues(horizontal = SPACE_M, vertical = 0.dp),
-            interactionSource = chipInteraction,
+        RemocatReveal(reveal = reveal, burst = burst)
+
+        RemocatBadge(
+            badge = badge,
+            clock = clock,
+            photoWidth = width,
             modifier = Modifier
-                .align(Alignment.TopCenter)
-                .padding(horizontal = SPACE_S)
-                .padding(top = height * (FACE_BOTTOM + 0.035f))
-                .height(34.dp)
-                .graphicsLayer {
-                    scaleX = chip.value * chipBounce
-                    scaleY = chip.value * chipBounce
-                    alpha = chip.value.coerceIn(0f, 1f)
-                }
-        ) {
-            Icon(
-                imageVector = Icons.Rounded.Check,
-                contentDescription = null,
-                modifier = Modifier.size(14.dp)
-            )
-            Spacer(Modifier.size(SPACE_XS))
-            Text(
-                text = stringResource(R.string.promo_face_recognized),
-                style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold),
-                maxLines = 1,
-                softWrap = false,
-                autoSize = TextAutoSize.StepBased(
-                    minFontSize = 8.sp,
-                    maxFontSize = MaterialTheme.typography.labelLarge.fontSize
-                )
-            )
-        }
+                .align(Alignment.BottomCenter)
+                .padding(bottom = SPACE_S)
+        )
 
         Box(
             Modifier
@@ -536,4 +535,151 @@ internal fun rememberBounce(interactionSource: MutableInteractionSource, pressed
         label = "promo_bounce"
     )
     return scale
+}
+
+private const val PANEL_FRACTION = 0.27f
+
+private val burstColors = listOf(CrossPromoColors.Coral, CrossPromoColors.Sun, CrossPromoColors.Sky)
+
+private class Confetti(val angle: Float, val speed: Float, val radius: Float, val color: Color)
+
+@Composable
+private fun RemocatReveal(
+    reveal: Animatable<Float, *>,
+    burst: Animatable<Float, *>,
+) {
+    val confetti = remember {
+        val random = Random(11)
+        List(16) { index ->
+            Confetti(
+                angle = (index / 16f) * 2f * PI.toFloat() + random.nextFloat() * 0.3f,
+                speed = 0.55f + random.nextFloat() * 0.5f,
+                radius = 3f + random.nextFloat() * 3f,
+                color = (burstColors + CrossPromoColors.Sticker)[index % 4]
+            )
+        }
+    }
+
+    Canvas(Modifier.fillMaxSize()) {
+        val face = Offset(
+            (FACE_LEFT + FACE_RIGHT) / 2f * size.width,
+            (FACE_TOP + FACE_BOTTOM) / 2f * size.height
+        )
+        val reach = hypot(
+            maxOf(face.x, size.width - face.x),
+            maxOf(face.y, size.height - face.y)
+        )
+        val r = reveal.value
+        if (r > 0f) {
+            val panel = size.height * PANEL_FRACTION
+            val top = size.height - panel * r
+            val bulge = panel * 0.22f * r
+            val wave = Path().apply {
+                moveTo(0f, top + bulge)
+                cubicTo(
+                    size.width * 0.3f, top - bulge * 0.4f,
+                    size.width * 0.7f, top - bulge * 0.4f,
+                    size.width, top + bulge
+                )
+                lineTo(size.width, size.height)
+                lineTo(0f, size.height)
+                close()
+            }
+            drawPath(
+                path = wave,
+                brush = Brush.verticalGradient(
+                    colors = listOf(CrossPromoColors.MintGlow, CrossPromoColors.Mint),
+                    startY = top - bulge,
+                    endY = size.height
+                )
+            )
+        }
+
+        val b = burst.value
+        if (b > 0f && b < 1f) {
+            burstColors.forEachIndexed { index, color ->
+                val progress = (b * (1.25f - index * 0.12f)).coerceAtMost(1.4f)
+                drawCircle(
+                    color = color.copy(alpha = (1f - b).coerceIn(0f, 1f)),
+                    radius = reach * progress,
+                    center = face,
+                    style = Stroke(width = (10f - index * 2f).dp.toPx() * (1f - b) + 1.dp.toPx())
+                )
+            }
+            confetti.forEach { piece ->
+                val distance = reach * b * piece.speed
+                drawCircle(
+                    color = piece.color.copy(alpha = (1f - b * b).coerceIn(0f, 1f)),
+                    radius = piece.radius.dp.toPx() * (1f - b * 0.6f),
+                    center = face + Offset(cos(piece.angle) * distance, sin(piece.angle) * distance)
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun RemocatBadge(
+    badge: Animatable<Float, *>,
+    clock: State<Float>,
+    photoWidth: Dp,
+    modifier: Modifier = Modifier,
+) {
+    val iconSize = photoWidth * 0.3f
+    val outer = RoundedCornerShape(iconSize * 0.28f)
+    val inner = RoundedCornerShape(iconSize * 0.24f)
+
+    Column(
+        modifier.graphicsLayer {
+            val v = badge.value
+            alpha = v.coerceIn(0f, 1f)
+            scaleX = v
+            scaleY = v
+            rotationZ = -16f * (1f - v)
+        },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Box(
+            Modifier
+                .size(iconSize)
+                .drawBehind {
+                    if (badge.value >= 0.99f) {
+                        val pulse = (clock.value * 8f) % 1f
+                        drawRoundRect(
+                            color = CrossPromoColors.Sticker.copy(alpha = 0.5f * (1f - pulse)),
+                            topLeft = Offset(-pulse * 14.dp.toPx(), -pulse * 14.dp.toPx()),
+                            size = androidx.compose.ui.geometry.Size(
+                                size.width + pulse * 28.dp.toPx(),
+                                size.height + pulse * 28.dp.toPx()
+                            ),
+                            cornerRadius = androidx.compose.ui.geometry.CornerRadius(
+                                size.width * 0.28f + pulse * 14.dp.toPx()
+                            ),
+                            style = Stroke(width = 2.dp.toPx())
+                        )
+                    }
+                }
+                .graphicsLayer { rotationZ = -6f + wave(clock.value, 3, 0.2f) * 3f }
+                .shadow(12.dp, outer)
+                .background(CrossPromoColors.Sticker, outer)
+                .padding(5.dp)
+                .clip(inner)
+        ) {
+            Image(
+                painter = painterResource(R.drawable.promo_remocat_icon),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+        Text(
+            text = stringResource(R.string.promo_remocat_name),
+            style = MaterialTheme.typography.titleMedium.copy(
+                fontFamily = RammettoOne,
+                fontWeight = FontWeight.Normal
+            ),
+            color = CrossPromoColors.OnMint,
+            maxLines = 1
+        )
+    }
 }
